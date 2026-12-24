@@ -1,0 +1,7 @@
+# not allowed to be shared: put your own licensed copy here
+assets/fonts/wtf-horseland.ttf
+__pycache__/
+.DS_Store
+work/
+out/
+media/

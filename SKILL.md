@@ -1,0 +1,73 @@
+---
+name: sipe-promo-video
+description: Make finished vertical promo videos (Reels, TikTok, Shorts) for Sipe Global and its Kursus Retort class from a folder of raw class clips and photos, in the approved Sipe style. Covers trend research, new concepts, Malay captions, the colour look, beat cutting, licensed music, hiding private details and final checks. Use it whenever the user points at a shoot or date folder and says things like "edit 4 video", "like usual", "buat video promo", "use this media", or asks for a class recap, a Reel or a TikTok for Sipe or Pak Aji's retort class, even if they do not name the skill.
+---
+
+# Sipe Global promo videos
+
+Turn a class-day folder (iPhone .MOV and .HEIC) into 1080x1920 videos that are ready to post.
+Python draws each frame and ffmpeg encodes it: no editor app and no paid service.
+
+`<S>` is this folder. The **project folder** is where the work goes, for example
+`<shoot>/out/_work`. Run every command from the project folder. Never write into the shoot's
+own media folders: the user keeps those as originals.
+
+## Read what the step needs
+| File | When |
+|---|---|
+| `references/brand.md` | Always. Facts, allowed claims, private details to hide |
+| `references/formats.md` | Before choosing ideas. Lists ideas already used |
+| `references/style.md` | Before coding. The look, text, motion, sound |
+| `references/lessons.md` | Before delivery. Mistakes already made once |
+| `references/music.md` | When choosing tracks. Lists tracks already used |
+| `references/engine.md` | When a function's arguments are needed |
+| `examples/*.py` | Read the one nearest to your idea, not all |
+
+## Setup, once per computer
+`bash <S>/install_mac.sh`, or have Python 3.9+, ffmpeg and `pip install -r <S>/requirements.txt`.
+
+## Steps
+
+1. **Prepare.** `bash <S>/scripts/prep_media.sh <shoot folder>` makes graded copies in
+   `work/px`, upright photos in `work/photo`, and real capture times. It takes minutes, so run it
+   in the background and do step 2 meanwhile. Check that the counts it prints are full.
+2. **Research trends.** Trends go stale in weeks, so search again for every batch. Look for
+   sources dated this month, Malaysian ones first. Keep the link and date for each trend you use,
+   and tell the user if nothing Malaysian was found. Take the *format* of a trend, never its song.
+3. **Look at the footage.** `python3 <S>/scripts/inventory.py`, then view the sheets in
+   `work/inventory/`. Write `work/notes.md`: one line per useful clip with what really happens,
+   the time, and any private detail in view. Plan from the notes.
+4. **Choose ideas.** One different idea per video, none from the used list in `formats.md`. The
+   idea must fit something true and strong in this footage.
+5. **Write the plan.** For each video: hook, shots (clip, in-point, beats), captions, end card.
+   For every caption and number, note its source (which clip, banner or web page). Drop what has
+   no source. The user reviews closely and treats an unsupported detail as a mistake.
+6. **Hide private details.** Zoom in on banners, posters, class bags, wall papers and
+   certificates. Prefer another shot or a crop. For photos, put corners in `work/hide.json` and
+   run `python3 <S>/scripts/hide.py` (`scripts/grid.py` helps to read coordinates), or use
+   `certblur.py` for cream certificate paper. View `work/hide_check.jpg`.
+7. **Choose music.** A new licensed track per video. Get tempo and first beat with
+   `python3 <S>/scripts/bpm.py music/*.mp3`.
+8. **Code it.** Copy `<S>/scripts/template_video.py` to `videos/<name>.py`. Draw the idea in
+   `make()`, sounds in `audio()`.
+9. **Preview stills first.** `PREVIEW=0,1,4,8 bash <S>/scripts/run.sh videos/<name>.py`, then
+   view `work/prev_<name>.jpg`. Include frame 0, each new layout, each caption and the end card.
+   Fix everything here, because a full render is the slow part.
+10. **Render, finish, check.** `bash <S>/scripts/run.sh videos/<name>.py`, then
+    `bash <S>/scripts/qa.sh <name> <final-name>`. All lines must say PASS, and `LOOK` lines need
+    an explanation. View `work/qa_<final-name>.jpg` against the list below.
+11. **Deliver** `out/final/*.mp4` and `out/final/MUSIC_CREDITS.txt`.
+
+## Check on the contact sheet
+- Hook readable on frame 0, nothing cut off, no text over a face.
+- Malay spelling, `019-262 4590`, `sipeglobal.com`.
+- Each caption matches its shot. Each time on screen matches `vtimes.csv` or `ptimes.csv`.
+- No registration number, no names on certificates, nobody else's phone number. Zoom in on the
+  full-size frame to judge this, because a small sheet hides it.
+- No price, promo, next class date or slot count, unless the user gave it for this batch.
+
+## Tell the user
+Keep it short: each video's idea, length, and trend source with date; the reason for each kind of
+overlay; music credits. List what you could not check, such as how it sounds by ear, or a product
+label you guessed. Then add this batch's ideas and tracks to the used lists in `formats.md` and
+`music.md`, if the skill folder can be edited; if it cannot, give the user those lines.
