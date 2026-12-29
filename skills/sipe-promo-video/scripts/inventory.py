@@ -1,4 +1,4 @@
-"""Token-cheap media inventory. Run from the PROJECT folder after prep_media.sh.
+"""Token-cheap media inventory. Run from the PROJECT folder after promo.py prep.
 Writes work/inventory/photos_NN.jpg (24 numbered thumbs per sheet) and clips_NN.jpg
 (6 clips per sheet, 5 frames each across the clip, labelled with name, length and time).
 Look at THESE sheets (a few images) instead of opening every photo/clip."""
@@ -10,7 +10,7 @@ except Exception: F = ImageFont.load_default()
 def times(p):
     d = {}
     if os.path.exists(p):
-        for r in csv.reader(open(p)):
+        for r in csv.reader(open(p, encoding="utf-8")):
             if len(r) >= 2: d[os.path.splitext(r[0])[0].replace(" ", "_")] = r[1]
     return d
 def label(im, txt):

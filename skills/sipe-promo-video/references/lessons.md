@@ -18,7 +18,7 @@
    or blur it.
 9. **"Use all media" means all.** Count the files used against the inventory. If a file is
    unusable (blurred or duplicate), say so.
-10. **Big files.** `finish.sh` keeps each file under 22 MB (`MAX_MB=40` changes that).
+10. **Big files.** `promo.py finish` keeps each file under 22 MB (`--max-mb 40` changes that).
 11. **Private numbers on small things.** A number was still readable on small items after the
     banner was blurred. Zoom in on bags, papers and posters at full size.
 12. **Reframing did not hide it.** A crop can still show a detail on a paper behind. Changing the clip is

@@ -1,9 +1,9 @@
 # The approved style
 
 ## Colour
-`prep_media.sh` bakes the look into the clips: darker, muted whites, cool shadows, strong yellow.
+`promo.py prep` bakes the look into the clips: darker, muted whites, cool shadows, strong yellow.
 The user approved it against a reference photo, so do not add another grade on top (`Feed` already
-turns the engine's old boost off). Too dark in a dim room: rerun with `LOOK_EV=0.8` after removing
+turns the engine's old boost off). Too dark in a dim room: rerun with `--ev 0.8` after removing
 `work/px`. Photos are left as shot.
 
 ## Text
@@ -40,7 +40,7 @@ Flat card colours that sit well with them: red (206,62,40), green (24,112,74).
 - One licensed track, bed level 0.17 in `cc0_bed`, started on its first strong beat.
 - Small effects on real events only: whoosh on a cut, pop on a caption, shutter on a step, tick
   for typing or a clock, ding on the result.
-- Final level -14 LUFS, peak about -1.5 dB. `finish.sh` does this.
+- Final level -14 LUFS, peak about -1.5 dB. `promo.py finish` does this.
 
 ## When somebody speaks
 Subtitle only what is really said; if a word is unclear, listen again or leave the clip out.

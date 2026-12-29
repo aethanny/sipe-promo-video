@@ -14,4 +14,4 @@ A = np.array([[1-p[0]-p[1], p[0], p[1]], [p[2], 1-p[2]-p[3], p[3]], [p[4], p[5],
 n = 49; g = np.linspace(0, 1, n); b_, g_, r_ = np.meshgrid(g, g, g, indexing="ij"); s = np.stack([r_, g_, b_], -1).reshape(-1, 3)
 y = hlg(lin(s) * 2**ev @ M.T @ A.T)
 o = np.clip(np.stack([curve(p[9:19] + p[19+10*i:29+10*i], y[:, i]) for i in range(3)], -1), 0, 1)
-open(sys.argv[1], "w").write(f"LUT_3D_SIZE {n}\n" + "\n".join("%.5f %.5f %.5f" % tuple(v) for v in o) + "\n")
+open(sys.argv[1], "w", newline="\n").write(f"LUT_3D_SIZE {n}\n" + "\n".join("%.5f %.5f %.5f" % tuple(v) for v in o) + "\n")

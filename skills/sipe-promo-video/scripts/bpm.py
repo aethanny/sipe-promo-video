@@ -1,6 +1,6 @@
-"""Tempo, first beat and loudness of tracks:  python3 bpm.py a.mp3 b.mp3 ...
+"""Tempo, first beat and loudness of tracks:  promo.py bpm music/*.mp3
 Prints the best 3 tempo guesses as (BPM, first beat in s, score) and the level of every 4 s (find weak intros)."""
-import subprocess, sys, numpy as np
+import glob, subprocess, sys, numpy as np
 SR, HOP, N = 22050, 256, 1024
 
 def onsets(x):
@@ -21,7 +21,7 @@ def tempos(f):
     return top
 
 if len(sys.argv) < 2: sys.exit(__doc__)
-for f in sys.argv[1:]:
+for f in [x for a in sys.argv[1:] for x in (sorted(glob.glob(a)) or [a])]:   # Windows does not expand *.mp3
     raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.float32); k = SR * 4
     lv = [round(float(20 * np.log10(np.sqrt((x[i:i + k] ** 2).mean()) + 1e-9))) for i in range(0, len(x) - k, k)]

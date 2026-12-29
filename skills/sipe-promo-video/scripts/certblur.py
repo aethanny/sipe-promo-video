@@ -8,7 +8,7 @@ import json, os, sys, numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage
 WHITE = "--white" in sys.argv
-boxes = json.load(open("work/certboxes.json")); os.makedirs("work/photo_safe", exist_ok=True)
+boxes = json.load(open("work/certboxes.json", encoding="utf-8")); os.makedirs("work/photo_safe", exist_ok=True)
 for name, bl in boxes.items():
     im = Image.open(f"work/photo/{name}.jpg").convert("RGB"); A = np.asarray(im).astype(int)
     full = np.zeros(A.shape[:2], bool)

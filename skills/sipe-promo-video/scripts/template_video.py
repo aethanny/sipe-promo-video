@@ -1,5 +1,5 @@
 """STARTER. Copy to videos/<name>.py in the project folder, then edit.
-Stills:  PREVIEW=0,1,4,8 bash <skill>/scripts/run.sh videos/<name>.py     Full: the same without PREVIEW."""
+Stills:  promo.py preview videos/<name>.py 0,1,4,8     Full: promo.py render videos/<name>.py"""
 from kit import *
 
 NAME = "demo"                       # render name

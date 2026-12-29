@@ -1,0 +1,32 @@
+name: Test on Windows and Mac
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install with install_windows.bat
+        shell: cmd
+        run: skills\sipe-promo-video\install_windows.bat /quiet
+      - name: Make a video in a new PowerShell
+        shell: powershell
+        run: |
+          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+          py tests\smoke.py sheets
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        with: {name: windows-sheets, path: sheets}
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash skills/sipe-promo-video/install_mac.sh
+      - run: python3 tests/smoke.py sheets
+      - uses: actions/upload-artifact@v4
+        with: {name: mac-sheets, path: sheets}

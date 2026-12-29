@@ -2,7 +2,7 @@
 
 Two skills that teach an AI agent to plan and make the videos of Sipe Global's Kursus Retort class.
 They work as a pair, in **any AI agent** that can read files and run commands: Codex, Gemini CLI, Claude
-and others. They are plain Markdown, Python and bash, in the open [Agent Skills](https://agentskills.io) format.
+and others. They are plain Markdown and Python, in the open [Agent Skills](https://agentskills.io) format.
 
 | Skill | What it does |
 |---|---|
@@ -16,21 +16,32 @@ Get the files first:
 ```bash
 git clone https://github.com/aethanny/sipe-promo-video.git
 ```
-Then copy **both** folders to the place where your agent looks for skills. Keep them side by side.
+No git? On this page choose Code, then Download ZIP, and unzip it.
 
-| Agent | Command |
-|---|---|
-| Codex, Gemini CLI, and others that read `~/.agents/skills` | `mkdir -p ~/.agents/skills && cp -R sipe-promo-video/skills/* ~/.agents/skills/` |
-| Claude Code | `mkdir -p ~/.claude/skills && cp -R sipe-promo-video/skills/* ~/.claude/skills/` |
-| Claude app | Zip each folder inside `skills/` on its own, and upload each zip where you manage your skills |
-| Any other agent | No install. Open this repo in the agent and say: "Read AGENTS.md and follow it" |
+Then copy **both** folders inside `skills` to the place where your agent looks for skills. Keep them side by side.
+
+| Agent | Folder on Windows | Folder on Mac and Linux |
+|---|---|---|
+| Codex, Gemini CLI, and others that read `.agents/skills` | `%USERPROFILE%\.agents\skills` | `~/.agents/skills` |
+| Claude Code | `%USERPROFILE%\.claude\skills` | `~/.claude/skills` |
+| Claude app | Zip each folder inside `skills` on its own, and upload each zip where you manage your skills | The same |
+| Any other agent | No install. Open this repo in the agent and say: "Read AGENTS.md and follow it" | The same |
 
 If you cloned this repo straight into a skills folder before, move that old copy away first.
 
-**Tools, once per computer.** On a Mac, run `bash install_mac.sh` inside the `sipe-promo-video` skill
-folder. On Linux, or Windows through WSL: Python 3.9+, ffmpeg 6+, ImageMagick 7 with HEIC support, and
-`pip install -r requirements.txt` from the same folder. `prep_media.sh` expects iPhone .MOV and .HEIC
-files and was only tested on a Mac.
+### Tools, once per computer
+Do this inside the `sipe-promo-video` skill folder.
+- **Windows 10 or 11:** double-click `install_windows.bat`. If Windows shows a warning, choose More info,
+  then Run anyway. When it says Done, close and open your AI app.
+- **Mac:** `bash install_mac.sh`
+- **Linux:** Python 3.9+, ffmpeg 6+ and `python3 -m pip install -r requirements.txt`
+
+The installers get Python, ffmpeg and the Python packages, and then check them. The media can be iPhone
+.MOV and .HEIC files, or normal .mp4, .jpg and .png files. On Windows, copy iPhone files as originals: on
+the iPhone, Settings > Apps > Photos > Transfer to Mac or PC > Keep Originals. The colour look needs them.
+
+Every change is tested on real Windows and Mac computers by [GitHub Actions](.github/workflows/test.yml),
+with made-up clips.
 
 A chat-only AI that cannot run commands can still use the planning skill: paste its `SKILL.md` into the chat.
 

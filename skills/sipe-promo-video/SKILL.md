@@ -1,7 +1,7 @@
 ---
 name: sipe-promo-video
 description: Make finished vertical promo videos (Reels, TikTok, Shorts) for Sipe Global and its Kursus Retort class from a folder of raw clips and photos, in the approved Sipe style. Use when the user points at a shoot or date folder and says "edit 4 video", "like usual" or "buat video promo", or asks for a class recap, Reel, TikTok or machine promo for Sipe or Pak Aji, even without naming the skill.
-compatibility: Any AI agent that can run shell commands and view images. Needs bash, Python 3.9+, ffmpeg and internet access. Media prep was tested on macOS only.
+compatibility: Any AI agent that can run commands and view images, on Windows, Mac or Linux. Needs Python 3.9+, ffmpeg and internet access.
 ---
 
 # Sipe Global promo videos
@@ -9,8 +9,11 @@ compatibility: Any AI agent that can run shell commands and view images. Needs b
 Turn a class-day folder (iPhone .MOV and .HEIC) into 1080x1920 videos that are ready to post.
 Python draws each frame and ffmpeg encodes it.
 
-`<S>` is the full kit: the folder that holds this file, `scripts/kit.py` and `references/`. Replace
-`<S>` with its full path in every command.
+In every command below:
+- `<S>` is the full kit: the folder that holds this file, `scripts/kit.py` and `references/`. Write its
+  full path, in quotes if it has spaces.
+- `<PY>` is `py` on Windows and `python3` on Mac and Linux.
+- `promo` is short for `<PY> <S>/scripts/promo.py`. The commands are the same on every system.
 
 These steps work in any AI agent. If yours cannot do one of them:
 - **View images:** ask the user to look at the contact sheets and still previews, and wait for the answer.
@@ -33,18 +36,21 @@ shoot's own media folders are the user's originals: read them only.
 | `examples/*.py` | Read the one nearest to your idea |
 
 ## Setup, once per computer
-Mac: `bash <S>/install_mac.sh`. Linux, or Windows through WSL: Python 3.9+, ffmpeg 6+, ImageMagick 7
-(the `magick` command, with HEIC support) and `pip install -r <S>/requirements.txt`.
+- **Windows 10 or 11:** run `<S>\install_windows.bat`, then open a new terminal.
+- **Mac:** `bash <S>/install_mac.sh`.
+- **Linux:** Python 3.9+, ffmpeg 6+ and `python3 -m pip install -r <S>/requirements.txt`.
+
+`promo setup` checks that everything is there.
 
 ## Steps
 
-1. **Prepare.** `bash <S>/scripts/prep_media.sh <shoot folder>` makes graded copies in
+1. **Prepare.** `promo prep <shoot folder>` makes graded copies in
    `work/px`, upright photos in `work/photo`, and real capture times. It takes minutes: if you can
    run it in the background, do step 2 meanwhile. Check that the counts it prints are full.
 2. **Research trends.** Search again for every batch, for sources dated this month, Malaysian ones
    first. Keep the link and date for each trend you use, and tell the user if nothing Malaysian was
    found. Take the *format* of a trend, never its song.
-3. **Look at the footage.** `python3 <S>/scripts/inventory.py`, then view the sheets in
+3. **Look at the footage.** `promo inventory`, then view the sheets in
    `work/inventory/`. Write `work/notes.md`: one line per useful clip with what really happens,
    the time, and any private detail in view. Plan from the notes.
 4. **Choose ideas.** One new idea per video, following `formats.md`.
@@ -53,17 +59,17 @@ Mac: `bash <S>/install_mac.sh`. Linux, or Windows through WSL: Python 3.9+, ffmp
    no source: the user treats an unsupported detail as a mistake.
 6. **Hide private details** listed in `brand.md`, and any other name or number in view: zoom in on
    banners, posters, bags, wall papers and certificates. Prefer another shot or a crop. For photos, put
-   corners in `work/hide.json` and run `python3 <S>/scripts/hide.py` (`scripts/grid.py` helps to
-   read coordinates), or use `certblur.py` for cream certificate paper. View `work/hide_check.jpg`.
+   corners in `work/hide.json` and run `promo hide` (`promo grid` helps to read
+   coordinates), or `promo certblur` for cream certificate paper. View `work/hide_check.jpg`.
 7. **Choose music.** A new licensed track per video. Get tempo and first beat with
-   `python3 <S>/scripts/bpm.py music/*.mp3`.
+   `promo bpm music/*.mp3`.
 8. **Code it.** Copy `<S>/scripts/template_video.py` to `videos/<name>.py`. Draw the idea in
    `make()`, sounds in `audio()`.
-9. **Preview stills first.** `PREVIEW=0,1,4,8 bash <S>/scripts/run.sh videos/<name>.py`, then
+9. **Preview stills first.** `promo preview videos/<name>.py 0,1,4,8`, then
    view `work/prev_<name>.jpg`. Include frame 0, each new layout, each caption and the ending.
    Fix everything here, because a full render is the slow part.
-10. **Render, finish, check.** `bash <S>/scripts/run.sh videos/<name>.py`, then
-    `bash <S>/scripts/qa.sh <name> <final-name>`. All lines must say PASS, and `LOOK` lines need
+10. **Render, finish, check.** `promo render videos/<name>.py`, then
+    `promo finish <name> <final-name>`. All lines must say PASS, and `LOOK` lines need
     an explanation. View `work/qa_<final-name>.jpg` against the list below.
 11. **Deliver** `out/final/*.mp4` and `out/final/MUSIC_CREDITS.txt`.
 

@@ -1,6 +1,6 @@
 """House kit: the Sipe look and the render loop. In a video file:  from kit import *
 Holds the caption pill, headline, CTA card, joined-shot Feed and run() (preview, parallel render, audio).
-Run video files with scripts/run.sh so that this folder is found."""
+Run video files with scripts/promo.py so that this folder is found."""
 import functools, os, subprocess
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -42,7 +42,7 @@ def shot_reader(spec, w, h):
     if s.startswith("P:"):
         return photo_reader(photo_path(s[2:]), dur, kw.get("z0", 1.0), kw.get("z1", 1.06), focus=kw.get("focus", (0.5, 0.5)), w=w, h=h)
     return clip_reader(s, tin, dur, kw.get("z0", 1.0), kw.get("z1", 1.05), dx=kw.get("dx", 0), dy=kw.get("dy", 0),
-                       w=w, h=h, speed=kw.get("speed", 1.0), grade=False)   # colour is already baked by prep_media.sh
+                       w=w, h=h, speed=kw.get("speed", 1.0), grade=False)   # colour is already baked by promo.py prep
 
 
 class Feed:
@@ -108,7 +108,7 @@ def run(name, total, make, audio, jobs=4):
         with ProcessPoolExecutor(jobs) as ex:
             parts = list(ex.map(_chunk, [(name, make, n * p // jobs, n * (p + 1) // jobs, p) for p in range(jobs)]))
         lst = f"{ROOT}/out/{name}_parts.txt"
-        with open(lst, "w") as f: f.write("".join(f"file '{p}'\n" for p in parts))
+        with open(lst, "w", encoding="utf-8") as f: f.write("".join(f"file '{os.path.basename(p)}'\n" for p in parts))   # names only: any folder name works
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy",
                         f"{ROOT}/out/{name}_silent.mp4"], check=True)
         for p in parts + [lst]: os.remove(p)

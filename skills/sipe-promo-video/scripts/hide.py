@@ -1,10 +1,10 @@
 """Hide private text (names, registration number, other people's phone numbers) on photos.
 work/hide.json:  {"IMG_4228": [{"poly": [[x,y],[x,y],[x,y],[x,y]], "blur": 14}, ...]}   in work/photo pixels.
 Follow the tilt of the paper or bag with the 4 corners, so the blur does not look like a random box.
-python3 hide.py  -> work/photo_safe/<name>.jpg (used first by the engine) and work/hide_check.jpg (zoomed: look at it)."""
+promo.py hide  -> work/photo_safe/<name>.jpg (used first by the engine) and work/hide_check.jpg (zoomed: look at it)."""
 import json, os
 from PIL import Image, ImageDraw, ImageFilter
-spec = json.load(open("work/hide.json")); os.makedirs("work/photo_safe", exist_ok=True); crops = []
+spec = json.load(open("work/hide.json", encoding="utf-8")); os.makedirs("work/photo_safe", exist_ok=True); crops = []
 for name, areas in spec.items():
     src = f"work/photo/{name}.jpg"
     if not os.path.exists(src): raise SystemExit(f"no such photo: {src}")
