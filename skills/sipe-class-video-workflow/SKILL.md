@@ -1,12 +1,13 @@
 ---
 name: sipe-class-video-workflow
 description: "Use for Sipe Global's daily trend report, or to plan 4 videos from a kursus fizikal class folder: scan trends, find what gets views, send briefs, get the owner's ok, edit, check views."
+compatibility: Any AI agent. Web search is needed for the trend report. Calendar access and scheduled runs are optional.
 ---
 
 # Sipe Global: daily trends and class videos
 
-This skill decides WHAT to make and when. The `sipe-promo-video` skill, beside this one, does the
-editing.
+This skill decides WHAT to make and when. The `sipe-promo-video` skill does the editing: its
+instructions are in `../sipe-promo-video/SKILL.md`.
 
 Write in simple words and short sentences. The goal is videos that people watch and engage with.
 
@@ -18,6 +19,14 @@ Write in simple words and short sentences. The goal is videos that people watch 
 - The original videos and photos are read only.
 - Never promise that a video will go viral.
 
+## If your agent cannot do a step
+This skill works in any AI agent. Say what you could not do, and never invent the result.
+- **Search the web or open TikTok:** ask the owner for links or screenshots.
+- **View videos:** pull still frames with ffmpeg and view those. If you cannot view images either, ask
+  the owner what each clip shows.
+- **Hear speech:** use a speech-to-text tool, or ask the owner what is said. Do not guess the words.
+- **Keep files between chats:** give the owner the updated notes to save, and ask for them next time.
+
 ## Private notes
 Keep these in the owner's private project files, **never in this public repo**. Read them first and
 update them after. If they are missing, create them.
@@ -27,7 +36,8 @@ update them after. If they are missing, create them.
 - `what-works.md`: view numbers and what they mean
 
 ## Part 1: Daily trend report
-If a scheduled task already runs this, do not make another.
+Run it when asked. If your agent can schedule tasks and the owner wants it daily, set up one, after
+checking that none exists already.
 
 1. **Class dates.** Read the "kursus fizikal" dates from the owner's calendar, if access is already
    allowed, and change nothing there. Otherwise use the saved dates and say when they were read.
@@ -61,7 +71,7 @@ If a scheduled task already runs this, do not make another.
    question for comments, then WhatsApp 019-262 4590.
 6. Before editing, confirm offer details (see below). Ask everything in one message, together with the
    briefs.
-7. After approval, load `sipe-promo-video` and edit. Follow its rules on facts, private details, music
+7. After approval, read `../sipe-promo-video/SKILL.md` and edit. Follow its rules on facts, private details, music
    and checks. Copy a trend's format, never its song.
 8. Send the videos with a short note on anything to check.
 
