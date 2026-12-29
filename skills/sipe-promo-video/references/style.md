@@ -11,7 +11,8 @@ turns the engine's old boost off). Too dark in a dim room: rerun with `LOOK_EV=0
   in this repo (see README); without it, Inter Black is used and widths change, so preview again. It
   prints all caps and covers A-Z, 0-9 and `. , ? ! : - / + ' & ( ) %`. Preview any other sign.
 - **Inter** (`text_img(..., "Bold"|"SemiBold")`) for small lines, the phone number and the website.
-- On footage: white or yellow `YEL2` with `shadow=True` over `shade()`. No thick outline.
+- On footage: white or yellow `YEL2` with `shadow=True` over `shade()`. Keep the shadow
+  faint and skip thick outlines.
 - Captions: yellow pill, ink text, size 66 to 72, centred at y 1400 to 1480, one line, 2 to 6 words.
 - Headline: 2 lines, key line yellow and larger (170 to 190), other line 92 to 128.
 - Keep text inside x 60 to 1020 and y 150 to 1650; app buttons cover the rest.

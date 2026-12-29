@@ -1,7 +1,7 @@
 # Ideas
 
 A slideshow with text and a song fails the brief. Each video needs one **idea**: a familiar object,
-screen or game that the footage plays inside.
+screen, game or story that the footage plays inside, and that a stranger gets in 2 seconds.
 
 ## Already used: do not repeat
 | Idea | Code |
@@ -17,14 +17,15 @@ screen or game that the footage plays inside.
 | Thermal receipt | none |
 | Quiz show | none |
 | CCTV grid | none |
+| Level up, product label | none |
+| Sambal's own diary, football match "Sambal lawan Udara", count his hands' jobs, 4 kinds of people | none |
+| New Year machine promo in the trainer's own voice | none |
 | Chat thread, before/after split, boarding pass, news bulletin, Sembang kelas, stop motion, Cukup 3K, Kata Peserta | none |
 
 Using the code of an example as a base is fine; the idea on screen must be new.
 
 ## Not made yet
 - **Map route:** a pin moves through the stations of the day.
-- **Level up:** "LEVEL 1: TEORI" to "LEVEL 5: SIJIL".
-- **Product label:** the class drawn as a food label. Only real facts, no made-up percentages.
 - **Recipe card:** the process, not a secret formula.
 - **Weather forecast:** "RAMALAN: tahan sehingga 2 tahun".
 - **Wrapped / year in review:** real counts only.
