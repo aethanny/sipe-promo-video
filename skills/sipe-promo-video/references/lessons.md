@@ -28,3 +28,8 @@
     shot's own time from the csv files.
 15. **Guessed labels.** A handwritten product label can be misread. Mark guesses for the user.
 16. **Loops.** The last frame must flow into the first; compare the two as images.
+17. **Too many graphics.** Cards, cut-outs and slogans look machine-made. Real clips, real voices and
+    simple cuts work better, with a few info pop-ups.
+18. **Offer shown too late.** In a promo video, show the offer from the first second and again at the end.
+19. **Cracked voice.** A clip recorded too loud gets worse in the mix. Check the source for clipping,
+    choose a clean one, and keep the mix peak under -1 dB.
