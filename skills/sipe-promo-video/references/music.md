@@ -1,14 +1,16 @@
 # Music: licensed only
 
-Allowed: **CC0** (on Freesound, filter "Creative Commons 0"), Pixabay Content License, YouTube Audio
-Library "no attribution required", or a paid licence the user owns. Not allowed: trending or
+Allowed: **CC0** (on Freesound, filter "Creative Commons 0"), Pixabay Content License, Mixkit Stock
+Music Free License, YouTube Audio Library "no attribution required", or a paid licence the user owns. Not allowed: trending or
 copyrighted songs, NC or ND licences, "free" tracks with no clear licence. The company posts these
 as adverts, so a trending song can get the video muted or claimed.
 
 Open the track's own page and see the licence before using it. For every batch write
 `out/final/MUSIC_CREDITS.txt`: video, title, author, link, licence, date checked.
 
-## Ready in music/, not used yet (all CC0 1.0, pages checked 23 Dec 2026)
+## In music/ (all CC0 1.0, pages checked 23 Dec 2026)
+All five are used already; they stay so the examples can run.
+
 | File | Title and author | Tempo, first beat | Length |
 |---|---|---|---|
 | 841299_18297633.mp3 | "Upbeat Game Loop - Aurora Ride", Venus17 | 123, 0.444 | 31 s |
@@ -22,7 +24,8 @@ land on the beat.
 
 ## Used already: choose something else
 Freesound 520192, 575759, 396765, 700098, 661782, 670819, 561190, 647695, 320089, 713517, 573973,
-512340, 686610.
+512340, 686610, 841299, 660875, 595788, 749377, 680134, 848396, 854314, 841822 (and crowd 752672).
+Mixkit 158.
 
 ## Getting a new one
 Preview files: `https://cdn.freesound.org/previews/<id without its last 3 digits>/<id>_<user id>-hq.mp3`
