@@ -1,6 +1,7 @@
 ---
 name: sipe-promo-video
 description: Make finished vertical promo videos (Reels, TikTok, Shorts) for Sipe Global and its Kursus Retort class from a folder of raw clips and photos, in the approved Sipe style. Use when the user points at a shoot or date folder and says "edit 4 video", "like usual" or "buat video promo", or asks for a class recap, Reel, TikTok or machine promo for Sipe or Pak Aji, even without naming the skill.
+compatibility: Any AI agent that can run shell commands and view images. Needs bash, Python 3.9+, ffmpeg and internet access. Media prep was tested on macOS only.
 ---
 
 # Sipe Global promo videos
@@ -8,7 +9,14 @@ description: Make finished vertical promo videos (Reels, TikTok, Shorts) for Sip
 Turn a class-day folder (iPhone .MOV and .HEIC) into 1080x1920 videos that are ready to post.
 Python draws each frame and ffmpeg encodes it.
 
-`<S>` is the full kit: the folder that holds this file, `scripts/kit.py` and `references/`.
+`<S>` is the full kit: the folder that holds this file, `scripts/kit.py` and `references/`. Replace
+`<S>` with its full path in every command.
+
+These steps work in any AI agent. If yours cannot do one of them:
+- **View images:** ask the user to look at the contact sheets and still previews, and wait for the answer.
+  Never report a picture check that nobody did.
+- **Search the web:** ask the user for trend links, or say that no trend was checked.
+- **Run commands:** give the user the plan, the code and the commands to run.
 
 Work in a **project folder** such as `<shoot>/out/_work`, and run every command from there. The
 shoot's own media folders are the user's originals: read them only.
@@ -25,13 +33,14 @@ shoot's own media folders are the user's originals: read them only.
 | `examples/*.py` | Read the one nearest to your idea |
 
 ## Setup, once per computer
-`bash <S>/install_mac.sh`, or have Python 3.9+, ffmpeg and `pip install -r <S>/requirements.txt`.
+Mac: `bash <S>/install_mac.sh`. Linux, or Windows through WSL: Python 3.9+, ffmpeg 6+, ImageMagick 7
+(the `magick` command, with HEIC support) and `pip install -r <S>/requirements.txt`.
 
 ## Steps
 
 1. **Prepare.** `bash <S>/scripts/prep_media.sh <shoot folder>` makes graded copies in
-   `work/px`, upright photos in `work/photo`, and real capture times. It takes minutes, so run it
-   in the background and do step 2 meanwhile. Check that the counts it prints are full.
+   `work/px`, upright photos in `work/photo`, and real capture times. It takes minutes: if you can
+   run it in the background, do step 2 meanwhile. Check that the counts it prints are full.
 2. **Research trends.** Search again for every batch, for sources dated this month, Malaysian ones
    first. Keep the link and date for each trend you use, and tell the user if nothing Malaysian was
    found. Take the *format* of a trend, never its song.
